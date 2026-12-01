@@ -4,10 +4,12 @@ on:
   schedule:
     # 平日 16:10 JST（07:10 UTC）。GitHub側の混雑で数十分遅れることがあります
     - cron: "10 7 * * 1-5"
+    # 遅延・取りこぼし対策の再実行（生成済みの日はスキップされる）
+    - cron: "10 10 * * 1-5"
   workflow_dispatch:
     inputs:
       target_date:
-        description: "対象日 (YYYY-MM-DD)。空なら今日"
+        description: "対象日 (YYYY-MM-DD)。空なら未生成の直近営業日"
         required: false
       force:
         description: "生成済みでも作り直す"

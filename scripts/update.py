@@ -16,6 +16,8 @@ PRICES_PATH = DATA_DIR / "prices.json"
 REASONS_PATH = DATA_DIR / "reasons.json"
 
 MODEL = "claude-opus-5-5"
+START_DATE = "2026-11-27"  # これより前の日は理由を生成しない
+BACKFILL_DAYS = 5  # 定期実行が飛んだ日を何営業日さかのぼって埋めるか
 
 
 def load_json(path, default):
@@ -34,6 +36,9 @@ def fetch_prices_yfinance():
     df = yf.Ticker("^N225").history(period="2y", interval="1d", auto_adjust=False)
     rows = []
     for ts, r in df.iterrows():
+        # 未確定の足は終値などが NaN になる（NaN は JSON として壊れるので除外）
+        if r[["Open", "High", "Low", "Close"]].isna().any():
+            continue
         rows.append({
             "date": ts.strftime("%Y-%m-%d"),
             "open": round(float(r["Open"]), 2),
@@ -124,33 +129,50 @@ def main():
     prices = fetch_prices()
     save_json(PRICES_PATH, prices)
 
-    target = os.environ.get("TARGET_DATE") or datetime.now(JST).strftime("%Y-%m-%d")
-    idx = next((i for i, p in enumerate(prices) if p["date"] == target), None)
-    if idx is None or idx == 0:
-        print(f"{target} の日足がありません（休場日 or データ未反映）。理由の生成はスキップします。")
-        return
-
     reasons = load_json(REASONS_PATH, {})
-    if target in reasons and not os.environ.get("FORCE"):
-        print(f"{target} は生成済みです。")
+    if os.environ.get("TARGET_DATE"):
+        targets = [os.environ["TARGET_DATE"]]
+    else:
+        # Actions の定期実行は大きく遅れることがあるので「今日」ではなく、
+        # 直近の未生成の営業日をまとめて処理する
+        now = datetime.now(JST)
+        today = now.strftime("%Y-%m-%d")
+        before_close = now.strftime("%H:%M") < "15:45"
+        targets = [
+            p["date"] for p in prices[-BACKFILL_DAYS:]
+            if p["date"] >= START_DATE and p["date"] not in reasons
+            and not (p["date"] == today and before_close)
+        ]
+    if not targets:
+        print("新しく生成する日はありません。")
         return
 
-    day, prev = prices[idx], prices[idx - 1]
-    change = round(day["close"] - prev["close"], 2)
-    change_pct = round(change / prev["close"] * 100, 2)
-    result = ask_claude(target, day["close"], change, change_pct)
+    by_date = {p["date"]: i for i, p in enumerate(prices)}
+    for target in targets:
+        idx = by_date.get(target)
+        if not idx:
+            print(f"{target} の日足がありません（休場日 or データ未反映）。スキップします。")
+            continue
+        if target in reasons and not os.environ.get("FORCE"):
+            print(f"{target} は生成済みです。")
+            continue
 
-    reasons[target] = {
-        "close": day["close"],
-        "change": change,
-        "change_pct": change_pct,
-        **result,
-        "generated_at": datetime.now(JST).isoformat(timespec="seconds"),
-        "model": MODEL,
-    }
-    save_json(REASONS_PATH, dict(sorted(reasons.items())))
-    print(f"{target}: {result.get('headline')}")
+        day, prev = prices[idx], prices[idx - 1]
+        change = round(day["close"] - prev["close"], 2)
+        change_pct = round(change / prev["close"] * 100, 2)
+        result = ask_claude(target, day["close"], change, change_pct)
 
+        reasons[target] = {
+            "close": day["close"],
+            "change": change,
+            "change_pct": change_pct,
+            **result,
+            "generated_at": datetime.now(JST).isoformat(timespec="seconds"),
+            "model": MODEL,
+        }
+        # 途中で失敗しても、それまでの結果は残す
+        save_json(REASONS_PATH, dict(sorted(reasons.items())))
+        print(f"{target}: {result.get('headline')}")
 
 if __name__ == "__main__":
     main()
