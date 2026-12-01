@@ -37,21 +37,26 @@
   .src a { color: var(--accent); word-break: break-all; }
   .meta { font-size: 12px; color: var(--muted); margin-top: 8px; }
   .empty { color: var(--muted); }
-  .dot-legend { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .days { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .days button { border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 4px 10px;
+    border-radius: 999px; cursor: pointer; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .days button.on { border-color: var(--accent); color: var(--accent); }
+  .days .up { color: var(--up); } .days .down { color: var(--down); }
+  @media (max-width: 600px) { #chart { height: 340px; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>日経平均株価 日足</h1>
-    <span class="hint">ローソク足をクリックすると、その日の値動きの理由を表示します</span>
+    <span class="hint">ローソク足か、下の日付ボタンを押すとその日の値動きの理由を表示します</span>
     <div class="range" id="range">
       <button data-m="1">1ヶ月</button><button data-m="3" class="on">3ヶ月</button>
       <button data-m="6">6ヶ月</button><button data-m="12">1年</button><button data-m="0">全期間</button>
     </div>
   </header>
   <div id="chart"></div>
-  <div class="dot-legend">● マーカーが付いた日は理由が記録されています</div>
+  <div class="days" id="days"></div>
   <section class="panel" id="detail"><p class="empty">読み込み中…</p></section>
 </div>
 
@@ -74,8 +79,8 @@ async function main() {
     autoSize: true,
     layout: { background: { color: css("--panel") }, textColor: css("--muted") },
     grid: { vertLines: { color: css("--line") }, horzLines: { color: css("--line") } },
-    timeScale: { borderColor: css("--line") },
     rightPriceScale: { borderColor: css("--line") },
+    timeScale: { borderColor: css("--line"), rightOffset: 3 },
     localization: { dateFormat: "yyyy/MM/dd", priceFormatter: (p) => Math.round(p).toLocaleString("ja-JP") },
   });
   const series = chart.addCandlestickSeries({
@@ -98,7 +103,10 @@ async function main() {
     document.querySelectorAll("#range button").forEach((x) => x.classList.toggle("on", x === b));
     setRange(+b.dataset.m);
   });
-  setRange(3);
+  // スマホ幅だと3ヶ月ではローソク足が細すぎてタップしにくいので1ヶ月から
+  const initial = innerWidth < 600 ? 1 : 3;
+  document.querySelectorAll("#range button").forEach((x) => x.classList.toggle("on", +x.dataset.m === initial));
+  setRange(initial);
 
   function show(date) {
     const i = byDate[date]; if (i == null) return;
@@ -109,7 +117,7 @@ async function main() {
     let html = `<div class="date">${date.replace(/-/g, "/")}（始 ${fmt(p.open)} / 高 ${fmt(p.high)} / 安 ${fmt(p.low)}）</div>
       <div><span class="price">${fmt(p.close)}円</span><span class="chg ${cls}">${chg >= 0 ? "+" : ""}${fmt(chg)}（${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%）</span></div>`;
     if (!r) {
-      html += `<p class="empty">この日の理由はまだ記録されていません（自動収集は2026/11/30以降の営業日が対象です）。</p>`;
+      html += `<p class="empty">この日の理由はまだ記録されていません（自動収集は2026/11/27以降の営業日が対象です）。</p>`;
     } else {
       html += `<h2>${esc(r.headline)}</h2><p>${esc(r.summary)}</p>`;
       if (r.factors?.length) html += `<ol>${r.factors.map((f) => `<li><b>${esc(f.title)}</b>${esc(f.detail)}</li>`).join("")}</ol>`;
@@ -117,6 +125,7 @@ async function main() {
       html += `<div class="meta">AIが自動生成した解説です（${esc(r.generated_at)}）。内容は出典で確認してください。</div>`;
     }
     $("#detail").innerHTML = html;
+    document.querySelectorAll("#days button").forEach((b) => b.classList.toggle("on", b.dataset.d === date));
   }
 
   chart.subscribeClick((param) => {
@@ -126,6 +135,18 @@ async function main() {
     show(typeof t === "string" ? t : `${t.year}-${String(t.month).padStart(2, "0")}-${String(t.day).padStart(2, "0")}`);
   });
   const recorded = Object.keys(reasons).filter((d) => d in byDate).sort();
+  // チャート上の●は小さくて狙いにくいので、理由のある日はボタンでも選べるようにする
+  $("#days").innerHTML = recorded.length
+    ? "<span>理由のある日：</span>" + recorded.slice().reverse().map((d) => {
+        const c = reasons[d].change;
+        return `<button data-d="${d}">${d.slice(5).replace("-", "/")} <span class="${c > 0 ? "up" : c < 0 ? "down" : ""}">${c > 0 ? "▲" : c < 0 ? "▼" : "−"}</span></button>`;
+      }).join("")
+    : "";
+  $("#days").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-d]"); if (!b) return;
+    show(b.dataset.d);
+    $("#detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
   show(recorded.length ? recorded[recorded.length - 1] : prices[prices.length - 1].date);
 }
 main().catch((e) => { $("#detail").innerHTML = `<p class="empty">データの読み込みに失敗しました: ${esc(e.message)}</p>`; });
