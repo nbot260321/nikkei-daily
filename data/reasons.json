@@ -384,5 +384,66 @@
   ],
   "generated_at": "2026-12-08T05:43:13+09:00",
   "model": "claude-opus-5-5"
+ },
+ "2026-12-07": {
+  "close": 59623.36,
+  "change": -321.37,
+  "change_pct": -0.54,
+  "headline": "AI・半導体株安が続き日経平均は続落、6万円割れ",
+  "summary": "12月7日の日経平均は続落し、前週末比321円37銭安の5万9623円36銭で終えた。キオクシアHDの2兆円超の自社株買い発表を受けて朝方は一時792円高まで上げたが、前週末の米ハイテク株安やエヌビディアの四半期報告書の提出遅れを背景に、AI・半導体株が売られてマイナスに転じた。東京エレクトロン、信越化学、アドバンテスト、ソフトバンクグループなど寄与度の大きい銘柄が指数を押し下げた。米国の利上げ懸念や今週のFOMCを前にした様子見も上値を抑えた。",
+  "factors": [
+   {
+    "title": "AI関連への不安と米ハイテク株安",
+    "detail": "前週末の米国市場でダウが396ドル安となり、エヌビディアやOpenAIを巡る報道でAI関連株が売られた。AI業界の巨額投資への不安が東京市場にも広がった。"
+   },
+   {
+    "title": "寄与度の大きい半導体株の下落",
+    "detail": "東京エレクトロン（約−102円）や信越化学（約−46円）、アドバンテスト、ソフトバンクグループが指数を押し下げた。データセンター関連の電線・電子部品株も大きく下げた。"
+   },
+   {
+    "title": "米国の時間外取引と米先物の軟調",
+    "detail": "取引時間中に米国の時間外取引でエヌビディアなどが下げ、米株価指数先物も弱含んだ。台湾株の急落も重なり、朝高の後に失速した。"
+   },
+   {
+    "title": "米国の利上げ懸念とFOMC前の様子見",
+    "detail": "米国の利上げを巡る警戒が強く、日本時間10日未明のFOMC結果発表を前に積極的な買いが控えられた。"
+   }
+  ],
+  "sources": [
+   {
+    "title": "日経平均大引け　続落　321円安の5万9623円（日本経済新聞）",
+    "url": "https://www.nikkei.com/article/DGXZQOFL074W80X01C26A2000000/"
+   },
+   {
+    "title": "日経平均終値321円安、キオクシアの神通力かき消したNVIDIA株不安（日本経済新聞）",
+    "url": "https://www.nikkei.com/article/DGXZQOFL0711GTX01C26A2000000/"
+   },
+   {
+    "title": "東証14時　日経平均は底堅い　韓国株高につれた先物買いが支え（日本経済新聞）",
+    "url": "https://www.nikkei.com/article/DGXZQOFL074950X01C26A2000000/"
+   },
+   {
+    "title": "【↓】日経平均 大引け｜ 続落、朝高もAI・半導体関連の一角が売られる (12月7日)（株探）",
+    "url": "https://kabutan.jp/news/marketnews/?b=n202612071263"
+   },
+   {
+    "title": "日経平均、321円37銭安の5万9623円36銭で終了＝東京株式（時事通信／Yahoo!ファイナンス）",
+    "url": "https://finance.yahoo.co.jp/news/detail/28525735cf0ee95eb4d26847a94c3432b827a244"
+   },
+   {
+    "title": "（まとめ）日経平均は321円安の59,623円で続落 今週はFOMCに注目（マネックス）",
+    "url": "https://media.monex.co.jp/articles/-/30659"
+   },
+   {
+    "title": "日経平均は273円安、今週はFOMCなどに関心（財経新聞）",
+    "url": "https://www.zaikei.co.jp/article/20261207/880935.html"
+   },
+   {
+    "title": "Nikkei 225 Today: Tokyo Reverses Early Gains, Closes 0.54% Lower at 59,623.36（BBN Times）",
+    "url": "https://www.bbntimes.com/financial/nikkei-225-today-tokyo-reverses-early-gains-closes-0-54-lower-at-59-623-36"
+   }
+  ],
+  "generated_at": "2026-12-09T04:28:43+09:00",
+  "model": "claude-opus-5-5"
  }
 }
