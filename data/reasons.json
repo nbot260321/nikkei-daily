@@ -750,5 +750,66 @@
   ],
   "generated_at": "2026-12-15T12:30:12+09:00",
   "model": "claude-opus-5-5"
+ },
+ "2026-12-15": {
+  "close": 58198.21,
+  "change": -485.35,
+  "change_pct": -0.83,
+  "headline": "米ハイテク安とAI懸念で半導体売り、日経平均反落",
+  "summary": "12月15日の日経平均は前日比485.35円安（-0.83%）の58,198.21円で反落した。前日の米国市場でAI関連株が再び売られた流れを受け、AI事業の先行き懸念からアドバンテストなど半導体関連株が売られ、下げ幅は一時700円近くに達した。アドバンテスト1銘柄で約186円押し下げた一方、プライム市場の値上がり・値下がり銘柄数はほぼ同数で、値がさ株主導の下げだった。夜の米PPIなどの発表を前に様子見ムードもあった。",
+  "factors": [
+   {
+    "title": "米ハイテク株安の流れ",
+    "detail": "前日の米国市場でAI関連株が再び売られてハイテク株が下がり、東京市場も300円超安く始まった。"
+   },
+   {
+    "title": "AI事業への懸念で半導体株に売り",
+    "detail": "AIビジネスの先行きへの懸念から半導体関連株を中心に売りが広がった。ソフトバンクグループも下げた。"
+   },
+   {
+    "title": "アドバンテストの大幅な押し下げ",
+    "detail": "アドバンテストが下落寄与度トップで、1銘柄で日経平均を約185.54円押し下げた。値上がり・値下がり銘柄数はほぼ同数で、値がさ株主導の下落だった。"
+   },
+   {
+    "title": "金融・海運株の下落",
+    "detail": "午前時点で銀行、保険、海運などが下がった。一方、電気・ガスやサービスなどは上がった。"
+   },
+   {
+    "title": "米経済指標を前にした様子見",
+    "detail": "当夜に米11月PPIやNY連銀製造業景況指数の発表、翌日未明にはNY連銀総裁の講演を控え、これらに関心が集まった。"
+   }
+  ],
+  "sources": [
+   {
+    "title": "東証大引け 日経平均は反落 下げ幅一時700円に迫る、米ハイテク株安受け（日本経済新聞）",
+    "url": "https://www.nikkei.com/article/DGXZQOFL154Z60V11C26A2000000/"
+   },
+   {
+    "title": "日経平均15日大引け＝反落、485円安の5万8198円（株探）",
+    "url": "https://kabutan.jp/news/marketnews/?b=n202612150861"
+   },
+   {
+    "title": "東証反落、終値５万８１９８円 半導体関連中心に売り（中日新聞Web／共同通信）",
+    "url": "https://www.chunichi.co.jp/article/1353646"
+   },
+   {
+    "title": "日経平均サマリー（15日午前）（OANDA）",
+    "url": "https://www.oanda.jp/lab-education/market_news/mn_1048923_202612151157/"
+   },
+   {
+    "title": "日経平均は361円安、米PPIなどに関心（財経新聞／Fisco）",
+    "url": "https://www.zaikei.co.jp/article/20261215/882431.html"
+   },
+   {
+    "title": "Japan's Nikkei slips as AI worries weigh on tech shares（Business Recorder）",
+    "url": "https://www.brecorder.com/news/40453711/japans-nikkei-slips-as-ai-worries-weigh-on-tech-shares"
+   },
+   {
+    "title": "Asian stocks drop after Wall Street ends lower in a shaky day of trading（AP/WSLS）",
+    "url": "https://www.wsls.com/business/2026/12/15/asian-stocks-drop-after-wall-street-ends-lower-in-a-shaky-day-of-trading/"
+   }
+  ],
+  "generated_at": "2026-12-15T16:39:43+09:00",
+  "model": "claude-opus-5-5"
  }
 }
