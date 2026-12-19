@@ -2,10 +2,13 @@ name: daily-update
 
 on:
   schedule:
-    # 平日 16:10 JST（07:10 UTC）。GitHub側の混雑で数十分遅れることがあります
+    # 予備。GitHub側の混雑で翌朝まで遅れることが多いので、主な起動は下の push（Mac から）
     - cron: "10 7 * * 1-5"
     # 遅延・取りこぼし対策の再実行（生成済みの日はスキップされる）
     - cron: "10 10 * * 1-5"
+  # Mac の launchd から毎日 16:30 に trigger ブランチへ push して起動する（scripts/trigger.sh）
+  push:
+    branches: [trigger]
   workflow_dispatch:
     inputs:
       target_date:
@@ -19,7 +22,7 @@ on:
 permissions:
   contents: write
 
-# 外部タイマーと定期実行が重なっても、同時に走らないようにする
+# Mac からの起動と定期実行が重なっても、同時に走らないようにする
 concurrency:
   group: daily-update
   cancel-in-progress: false
@@ -29,6 +32,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
