@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今日のニュースと銘柄連想</title>
+<style>
+  :root {
+    --bg: #f7f7f5; --panel: #fff; --text: #1d1d1f; --muted: #6b6b70; --line: #e3e3e0;
+    --up: #d43c3c; --down: #2a7a4b; --accent: #2f5fd0; --soft: #eef2fb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #141416; --panel: #1d1d20; --text: #ececee; --muted: #9a9aa2; --line: #2e2e33; --accent: #7fa2ff; --soft: #232838; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; }
+  nav { font-size: 13px; margin-bottom: 8px; }
+  nav a { color: var(--accent); text-decoration: none; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .days { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; }
+  .days button { flex: none; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    padding: 4px 12px; border-radius: 999px; cursor: pointer; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .days button.on { border-color: var(--accent); color: var(--accent); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 14px; }
+  .date { font-size: 13px; color: var(--muted); }
+  h2 { font-size: 19px; line-height: 1.5; margin: 4px 0 10px; }
+  h3 { font-size: 15px; margin: 18px 0 6px; }
+  h3:first-child { margin-top: 0; }
+  .question { background: var(--soft); border-radius: 10px; padding: 14px 16px; }
+  .question b { display: block; color: var(--accent); font-size: 13px; }
+  .reveal { display: block; width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 10px;
+    background: var(--accent); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .ripple { list-style: none; padding: 0; margin: 0; }
+  .ripple li { display: grid; grid-template-columns: 3em 1fr; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .ripple li:first-child { border-top: 0; }
+  .lv { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--soft); border-radius: 6px;
+    text-align: center; height: fit-content; padding: 1px 0; }
+  .ripple b { display: block; }
+  .winds { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .winds { grid-template-columns: 1fr; } }
+  .wind { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .wind h3 { margin: 0 0 4px; }
+  .tail h3 { color: var(--up); } .head h3 { color: var(--down); }
+  .sector { margin: 8px 0; }
+  .sector b { display: block; }
+  .stocks { font-size: 13px; color: var(--muted); }
+  ul.watch { padding-left: 1.2em; margin: 4px 0; }
+  .src { font-size: 13px; }
+  .src a { color: var(--accent); word-break: break-all; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><a href="../">← 日経平均チャート</a></nav>
+  <h1>今日のニュースと銘柄連想</h1>
+  <p class="hint">ニュースを読んだら、どの業界・銘柄が動きそうか少し考えてから解説を開いてみてください。</p>
+  <div class="days" id="days"></div>
+  <div id="main"><p class="empty">読み込み中…</p></div>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const WEEK = "日月火水木金土";
+
+function winds(list) {
+  if (!list?.length) return `<p class="empty">特になし</p>`;
+  return list.map((w) => `<div class="sector"><b>${esc(w.sector)}</b>${esc(w.reason)}
+    ${w.stocks?.length ? `<div class="stocks">${w.stocks.map((s) => `${esc(s.name)}${s.code ? `（${esc(s.code)}）` : ""}`).join("、")}</div>` : ""}</div>`).join("");
+}
+
+function render(date, n) {
+  const d = new Date(date + "T00:00:00+09:00");
+  $("#main").innerHTML = `
+    <section class="card">
+      <div class="date">${date.replace(/-/g, "/")}（${WEEK[d.getDay()]}）</div>
+      <h2>${esc(n.headline)}</h2>
+      <p>${esc(n.summary)}</p>
+      <div class="question"><b>考えてみよう</b>${esc(n.question)}</div>
+      <button class="reveal" id="reveal">解説を見る</button>
+    </section>
+    <div id="answer" hidden>
+      <section class="card">
+        <h3>なぜ重要か</h3><p>${esc(n.why_important)}</p>
+        <h3>波及マップ</h3>
+        <ul class="ripple">${(n.ripple || []).map((r) => `<li><span class="lv">${esc(r.level)}</span><div><b>${esc(r.title)}</b>${esc(r.detail)}</div></li>`).join("")}</ul>
+      </section>
+      <section class="card winds">
+        <div class="wind tail"><h3>▲ 追い風</h3>${winds(n.tailwinds)}</div>
+        <div class="wind head"><h3>▼ 向かい風</h3>${winds(n.headwinds)}</div>
+      </section>
+      <section class="card">
+        <h3>逆の見方</h3><p>${esc(n.counterview)}</p>
+        <h3>今後チェックすること</h3>
+        <ul class="watch">${(n.watch || []).map((w) => `<li>${esc(w)}</li>`).join("")}</ul>
+      </section>
+      <section class="card src">
+        <h3>出典</h3>${(n.sources || []).map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title || s.url)}</a>`).join("<br>")}
+        <div class="meta">AIが自動生成した学習用の解説です（${esc(n.generated_at)}）。売買の推奨ではありません。銘柄・事実は出典などで確認してください。</div>
+      </section>
+    </div>`;
+  $("#reveal").addEventListener("click", () => {
+    $("#answer").hidden = false;
+    $("#reveal").hidden = true;
+  });
+  document.querySelectorAll("#days button").forEach((b) => b.classList.toggle("on", b.dataset.d === date));
+}
+
+async function main() {
+  const news = await fetch("../data/news.json?t=" + Date.now()).then((r) => (r.ok ? r.json() : {}));
+  const dates = Object.keys(news).sort().reverse();
+  if (!dates.length) {
+    $("#main").innerHTML = `<p class="empty">まだニュースがありません。平日の朝に自動で追加されます。</p>`;
+    return;
+  }
+  $("#days").innerHTML = dates.map((d) => `<button data-d="${d}">${d.slice(5).replace("-", "/")}</button>`).join("");
+  $("#days").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-d]"); if (!b) return;
+    render(b.dataset.d, news[b.dataset.d]);
+  });
+  render(dates[0], news[dates[0]]);
+}
+main().catch((e) => { $("#main").innerHTML = `<p class="empty">読み込みに失敗しました: ${esc(e.message)}</p>`; });
+</script>
+</body>
+</html>
