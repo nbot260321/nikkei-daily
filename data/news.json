@@ -1179,5 +1179,157 @@
   ],
   "generated_at": "2026-12-31T07:00:34+09:00",
   "model": "claude-opus-5-5"
+ },
+ "2027-01-01": {
+  "headline": "米、精製銅に15%関税を27年1月発動 銅先物急騰",
+  "summary": "米国時間2026年12月31日、トランプ米大統領が精製銅の輸入に15%の関税を2027年1月1日から課すと発表し、ホワイトハウスも確認した。米国の銅先物は一時10%超上昇し、上海の銅先物は値幅制限いっぱいの9%高となった。米国の銅生産企業フリーポート・マクモランは12%超上昇した。同日はイラン情勢への懸念から原油も約6%上がり、S&P500は0.87%安で2026年の取引を終えた。東京市場は大納会を終えた後で、日本株の反応は2027年の大発会からとなる。",
+  "question": "銅に関税がかかって価格が急騰すると、日本で得をする業界・損をする業界はどこでしょう？電線会社は本当に『得をする』側でしょうか？",
+  "why_important": "日本には銅の製錬や海外鉱山の権益を持つ非鉄金属・総合商社と、銅を大量に使う電線・空調・自動車産業の両方があり、同じニュースで明暗が分かれやすい題材です。さらに原油高と重なってインフレや米金利上昇の懸念が強まれば、為替や株式市場全体のリスク選好を通じて日本株全体にも波及します。",
+  "ripple": [
+   {
+    "level": "1次",
+    "title": "銅価格上昇→非鉄・資源",
+    "detail": "銅の製錬・鉱山権益を持つ非鉄金属株や、銅鉱山に投資する総合商社には、銅価格の上昇が利益の追い風になりやすい。ただし日本の製錬会社にとっては、米国への輸出より世界の銅価格の動きの方が重要とみられる。"
+   },
+   {
+    "level": "2次",
+    "title": "電線は中立〜追い風、銅を使う側は逆風",
+    "detail": "電線会社は銅価格の変動分を販売価格に転嫁する仕組みが一般的なため、利益への影響は限られる一方、在庫の評価益が出る可能性がある。エアコン・モーター・自動車部品など銅を多く使う業界は原料コスト高が逆風で、米国で生産している企業は米国だけ銅が高くなる不利も受ける。"
+   },
+   {
+    "level": "3次",
+    "title": "インフレ→米金利・為替・景気",
+    "detail": "銅と原油が同時に上がるとインフレ懸念が強まり、FRBの追加利上げ観測と米金利上昇につながりやすい。ドル高・円安は輸出株を支える一方、米国株安からリスク回避が広がれば日本の高PER株には逆風となる。"
+   }
+  ],
+  "tailwinds": [
+   {
+    "sector": "非鉄金属（製錬・鉱山）",
+    "reason": "銅価格の上昇が製錬事業や鉱山権益の収益を押し上げる可能性がある。",
+    "stocks": [
+     {
+      "name": "住友金属鉱山",
+      "code": "5713"
+     },
+     {
+      "name": "JX金属",
+      "code": "5016"
+     },
+     {
+      "name": "三菱マテリアル",
+      "code": "5711"
+     },
+     {
+      "name": "DOWAホールディングス",
+      "code": "5714"
+     }
+    ]
+   },
+   {
+    "sector": "総合商社（資源）",
+    "reason": "海外の銅鉱山に投資しており、銅価格が上がると持分利益が増えやすい。",
+    "stocks": [
+     {
+      "name": "三菱商事",
+      "code": "8058"
+     },
+     {
+      "name": "三井物産",
+      "code": "8031"
+     },
+     {
+      "name": "丸紅",
+      "code": "8002"
+     },
+     {
+      "name": "住友商事",
+      "code": "8053"
+     }
+    ]
+   },
+   {
+    "sector": "電線・ケーブル（条件付き）",
+    "reason": "銅価格の変動分を転嫁する仕組みのため利益への影響は限られるが、在庫の評価益や売上の増加が期待される。",
+    "stocks": [
+     {
+      "name": "古河電気工業",
+      "code": "5801"
+     },
+     {
+      "name": "住友電気工業",
+      "code": "5802"
+     },
+     {
+      "name": "フジクラ",
+      "code": "5803"
+     },
+     {
+      "name": "SWCC",
+      "code": "5805"
+     }
+    ]
+   }
+  ],
+  "headwinds": [
+   {
+    "sector": "空調・電機（銅を多く使う業界）",
+    "reason": "熱交換器やモーターに使う銅のコストが上がり、特に米国での生産分は関税による割高な銅の影響を受けやすい。",
+    "stocks": [
+     {
+      "name": "ダイキン工業",
+      "code": "6367"
+     }
+    ]
+   },
+   {
+    "sector": "自動車・自動車部品",
+    "reason": "ワイヤーハーネスやモーター、EV部品の材料コストが上がるうえ、原油高による消費の冷え込みも重なりうる。",
+    "stocks": []
+   },
+   {
+    "sector": "空運",
+    "reason": "同じ日の原油急騰で燃料費が上がる懸念があり、米国でも航空株が大きく下げた。",
+    "stocks": [
+     {
+      "name": "日本航空",
+      "code": "9201"
+     },
+     {
+      "name": "ANAホールディングス",
+      "code": "9202"
+     }
+    ]
+   }
+  ],
+  "counterview": "精製銅への関税は以前から段階的な導入が議論されていたとみられ、今回の急騰は最終決定を受けた一時的な反応にとどまる可能性がある（この経緯は今回の検索では確認できていない）。また関税発動の前に米国が前倒しで輸入していた場合、発動後は米国の輸入が減り、世界の銅価格が下がるリスクがある。中国の製造業PMIは3か月連続で50を下回っており、景気減速で銅需要が減れば『上昇の後に下落』となるシナリオもありうる。",
+  "watch": [
+   "大発会での非鉄金属・電線・商社株の初値と出来高",
+   "COMEXとLMEの銅価格差（米国だけ銅が割高になっているか）",
+   "LME銅在庫と中国の銅輸入動向",
+   "関税の詳細（対象品目・除外国・今後の引き上げ予定）",
+   "イラン情勢と原油価格",
+   "米雇用統計・CPIと米10年債利回り、ドル円",
+   "中国の製造業PMI・財新PMI"
+  ],
+  "sources": [
+   {
+    "title": "Stock Market Today, Dec. 31: Dow, S&P 500, and Nasdaq Tumble as Oil Surges and Copper Tariffs Shake Wall Street on 2026's Final Trading Day (The Motley Fool)",
+    "url": "https://www.fool.com/coverage/stock-market-today/2026/12/31/stock-market-today-dec-31-dow-s-and-p-500-and-nasdaq-tumble-as-oil-surges-and-copper-tariffs-shake-wall-street-on-2026-s-final-trading-day/"
+   },
+   {
+    "title": "Stock Market Midday, Dec. 31: Markets Slide as Headwinds Mount, Copper Stocks Gain (Yahoo Finance)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-midday-dec-31-173925812.html"
+   },
+   {
+    "title": "Nasdaq Composite Slips 186 Points to 24,543 as Oil Surges 6% on Iran Strike Fears and Copper Tariffs Shake Markets (HDFC SKY)",
+    "url": "https://hdfcsky.com/news/nasdaq-composite-slips-186-points-to-24543-as-oil-surges-6percent-on-iran-strike-fears-and-copper-tariffs-shake-markets-in-final-2026-session"
+   },
+   {
+    "title": "China's manufacturing PMI rises to 49.5 in December (CGTN)",
+    "url": "https://news.cgtn.com/news/2026-12-31/news-1TjEda79LS8/p.html"
+   }
+  ],
+  "generated_at": "2027-01-01T07:00:30+09:00",
+  "model": "claude-opus-5-5"
  }
 }
